@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>企业端首区 - 欢迎体验</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* 外层容器：隐藏溢出部分 */
+.marquee-container {
+    width: 100%;
+    overflow: hidden;
+    background: white;
+    padding: 60px 0;
+    white-space: nowrap; /* 强制图片不换行 */
+    position: relative;
+}
+
+/* 渐变遮罩：让左右两边有消失的虚化感，更有高级感 */
+.marquee-container::before,
+.marquee-container::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 200px;
+    height: 100%;
+    z-index: 2;
+}
+.marquee-container::before {
+    left: 0;
+    background: linear-gradient(to right, white, transparent);
+}
+.marquee-container::after {
+    right: 0;
+    background: linear-gradient(to left, white, transparent);
+}
+
+/* 滚动内容 */
+.marquee-content {
+    display: inline-block;
+    animation: scrollTrain 30s linear infinite; /* 30秒走一圈，匀速，无限循环 */
+}
+
+.marquee-content img {
+    height: 200px; /* 控制“车厢”的高度 */
+    width: auto;
+    margin: 0 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+}
+
+/* 鼠标悬停时停止滚动，并放大图片 */
+.marquee-container:hover .marquee-content {
+    animation-play-state: paused;
+}
+.marquee-content img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+/* 动画定义：从 0 位移到 -50% (正好走完第一组图片) */
+@keyframes scrollTrain {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+        :root {
+            --primary-green: #29a672;
+            --text-dark: #333;
+            --bg-light: #f4f7f6;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            font-family: "Microsoft YaHei", sans-serif;
+            scroll-behavior: smooth; /* 全局平滑滚动 */
+        }
+
+        /* --- 1. 第一屏：全屏幻灯片 (保留第一次设计的精髓) --- */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slideshow-wrapper {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .slide.active { opacity: 1; }
+
+        .welcome-overlay {
+            position: relative;
+            z-index: 10;
+            color: white;
+            text-align: center;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.6);
+        }
+
+        .welcome-overlay h1 { font-size: 56px; letter-spacing: 10px; margin: 0; }
+        .welcome-overlay p { font-size: 20px; opacity: 0.9; margin-top: 15px; }
+
+        /* 向下指示箭头 */
+        .scroll-hint {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            color: white;
+            font-size: 28px;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        /* --- 2. 第二段：中间的功能点介绍 (下拉一张张出现) --- */
+        .info-section {
+            padding: 120px 10%;
+            background: white;
+        }
+
+        .info-card {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-bottom: 120px;
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .info-card.reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .info-card:nth-child(even) { flex-direction: row-reverse; }
+
+        .info-text { flex: 1; }
+        .info-text h2 { font-size: 38px; color: var(--primary-green); margin-bottom: 20px; }
+        .info-text p { font-size: 18px; color: #666; line-height: 1.8; }
+
+        .info-image {
+            flex: 1.2;
+            height: 350px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15);
+        }
+        .info-image img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* --- 3. 第三段：最后的登录呼吁 (拉到最后才出现) --- */
+        .login-final-section {
+            height: 80vh;
+            background: var(--bg-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .final-cta-card {
+            background: white;
+            padding: 80px 100px;
+            border-radius: 40px;
+            text-align: center;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.08);
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.8s ease;
+        }
+
+        .final-cta-card.reveal {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .final-cta-card h2 { font-size: 42px; margin-bottom: 20px; color: var(--text-dark); }
+        
+        .login-btn-large {
+            display: inline-block;
+            background: var(--primary-green);
+            color: white;
+            padding: 20px 60px;
+            border-radius: 60px;
+            font-size: 22px;
+            font-weight: bold;
+            text-decoration: none;
+            margin-top: 40px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .login-btn-large:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(41, 166, 114, 0.4);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-12px) translateX(-50%); }
+        }
+        /* --- 1. 核心修改：给幻灯片容器加上底部分界虚化 --- */
+.slideshow-wrapper {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 1;
+
+    /* 新增：CSS 遮罩技术实现虚化 (核心点) */
+    /* 我们定义一个从黑色(不透明)到透明的线性渐变 */
+    -webkit-mask-image: linear-gradient(
+        to bottom, 
+        black 70%,    /* 上面70%是完全不透明的，清晰显示图片 */
+        transparent 100% /* 到底部100%时完全透明，制造羽化边缘 */
+    );
+    mask-image: linear-gradient(
+        to bottom, 
+        black 70%, 
+        transparent 100%
+    );
+}
+
+/* --- 2. 辅助修改：确保文字在清晰区域 --- */
+/* 因为图片底部虚化了，我们需要确保文字蒙版（.welcome-overlay）稍稍上移，位于清晰区域 */
+.welcome-overlay {
+    position: relative;
+    z-index: 10;
+    color: white;
+    text-align: center;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.6);
+    
+    /* 新增：微调文字位置，让它靠近屏幕中间偏上位置，避开底部的虚化区 */
+    transform: translateY(-5vh); 
+}
+
+/* 容器位置 */
+.login-final-section {
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff; /* 保持纯净底色 */
+}
+
+/* 缓缓出现的初始状态 */
+.final-container {
+    text-align: center;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 触发后的状态 */
+.final-container.reveal {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.final-text-group h2 {
+    font-size: 32px;
+    letter-spacing: 4px;
+    color: #111;
+    margin-bottom: 10px;
+}
+
+.final-text-group p {
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 80px;
+}
+
+/* 滑动条容器 */
+.minimal-slider {
+    position: relative;
+    width: 320px;
+    height: 60px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+}
+
+/* 极细轨道线 */
+.slider-line {
+    position: absolute;
+    width: 100%;
+    height: 1px; /* 极细 */
+    background: rgba(0,0,0,0.1);
+    z-index: 1;
+}
+
+/* 黑色扁平滑块 */
+.slider-handle {
+    position: absolute;
+    left: 0;
+    width: 54px;
+    height: 54px;
+    background: #000; /* 纯黑 */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    cursor: grab;
+    z-index: 2;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15); /* 扁平化的轻微阴影 */
+    transition: transform 0.2s;
+}
+
+.slider-handle:hover {
+    transform: scale(1.05);
+}
+
+.slider-handle i {
+    font-size: 18px;
+}
+
+/* 引导文字 */
+.slider-guide-text {
+    position: absolute;
+    right: 0;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #bbb;
+    pointer-events: none;
+}
+    </style>
+</head>
+<body>
+
+    <div class="hero-section">
+        <div class="slideshow-wrapper">
+            <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80');"></div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1920&q=80');"></div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1920&q=80');"></div>
+        </div>
+
+        <div class="welcome-overlay">
+            <h1>企业端首区</h1>
+            <p>高效 · 智能 · 协同的供应链管理平台</p>
+        </div>
+
+        <div class="scroll-hint" onclick="window.scrollTo(0, window.innerHeight)">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </div>
+
+    <div class="info-section">
+        <div class="info-card reveal-trigger">
+            <div class="info-text">
+                <h2>数字化采购管理</h2>
+                <p>实时监控每一笔采购订单，从申请到入库，数据全程闭环。告别繁琐的手工表单，让效率提升 300%。</p>
+            </div>
+            <div class="info-image">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80">
+            </div>
+        </div>
+
+        <div class="info-card reveal-trigger">
+            <div class="info-text">
+                <h2>智能数据分析看板</h2>
+                <p>基于 Chart.js 的动态可视化技术，为您提供精准的采购趋势分析，辅助企业领导层做出科学决策。</p>
+            </div>
+            <div class="info-image">
+                <img src="https://images.unsplash.com/photo-1543286386-713bdd548da4?auto=format&fit=crop&w=1200&q=80">
+            </div>
+        </div>
+    </div>
+    
+    <div class="marquee-container">
+        <div class="marquee-content">
+    <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?w=400" alt="UI1">
+    <img src="https://images.unsplash.com/photo-1586717791821-3f44a563eb4c?w=400" alt="UI2">
+    <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=400" alt="UI3">
+    <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=400" alt="UI4">
+    <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=400" alt="UI5">
+    
+    <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?w=400" alt="UI1">
+    <img src="https://images.unsplash.com/photo-1586717791821-3f44a563eb4c?w=400" alt="UI2">
+    <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=400" alt="UI3">
+    <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=400" alt="UI4">
+    <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=400" alt="UI5">
+</div>
+    </div>
+   <div class="login-final-section">
+    <div class="final-container reveal-trigger">
+        <div class="final-text-group">
+            <h2 class="fade-in-up">一切准备就绪</h2>
+            <p class="fade-in-up">右滑黑色滑块，开启您的数字管理空间</p>
+        </div>
+
+        <div class="minimal-slider" id="authSlider">
+            <div class="slider-line"></div> <div class="slider-handle" id="authHandle">
+                <i class="fas fa-arrow-right"></i> </div>
+            <span class="slider-guide-text">SLIDE TO ENTER</span>
+        </div>
+    </div>
+</div>
+
+    <script>
+        const authHandle = document.getElementById('authHandle');
+const authSlider = document.getElementById('authSlider');
+let isDraggingAuth = false;
+let authStartX = 0;
+
+authHandle.addEventListener('mousedown', (e) => {
+    isDraggingAuth = true;
+    authStartX = e.clientX - authHandle.offsetLeft;
+    authHandle.style.cursor = 'grabbing';
+});
+
+document.addEventListener('mousemove', (e) => {
+    if (!isDraggingAuth) return;
+
+    let x = e.clientX - authStartX;
+    const maxDistance = authSlider.offsetWidth - authHandle.offsetWidth;
+
+    if (x < 0) x = 0;
+    if (x > maxDistance) x = maxDistance;
+
+    authHandle.style.left = x + 'px';
+
+    // 只要拉到 95% 就算成功
+    if (x >= maxDistance * 0.95) {
+        isDraggingAuth = false;
+        // 成功交互：滑块弹开并跳转
+        authHandle.style.transform = 'scale(1.5)';
+        authHandle.style.opacity = '0';
+        authHandle.style.transition = 'all 0.4s ease';
+        
+        setTimeout(() => {
+            window.location.href = 'login-new.html'; 
+        }, 400);
+    }
+});
+
+document.addEventListener('mouseup', () => {
+    if (!isDraggingAuth) return;
+    isDraggingAuth = false;
+    authHandle.style.cursor = 'grab';
+    
+    // 未完成则弹回起点
+    authHandle.style.transition = 'left 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+    authHandle.style.left = '0px';
+    
+    setTimeout(() => {
+        authHandle.style.transition = 'transform 0.2s';
+    }, 400);
+});
+        // --- 1. 幻灯片逻辑 ---
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+        setInterval(() => {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }, 5000);
+
+        // --- 2. 滚动出现逻辑 ---
+        const observerOptions = {
+            threshold: 0.2 // 元素出现 20% 时触发
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-trigger').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

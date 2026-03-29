@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>升级商业背书服务 - EcoGov</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="qyd.css">
+    <style>
+        body { background: #f4f7f6; font-family: "Microsoft YaHei", sans-serif; padding: 40px 0; }
+        .upgrade-container { max-width: 1000px; margin: 0 auto; }
+        
+        .back-link { text-decoration: none; color: #999; font-size: 14px; display: inline-block; margin-bottom: 20px; transition: 0.3s; }
+        .back-link:hover { color: var(--primary-green); }
+
+        .upgrade-header { text-align: center; margin-bottom: 40px; }
+        .upgrade-header h1 { color: #333; font-size: 28px; }
+        .upgrade-header p { color: #777; margin-top: 10px; }
+
+        /* 三栏对比布局 */
+        .plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; align-items: stretch; }
+        
+        /* 核心卡片样式：去边框，纯阴影 */
+        .plan-card { 
+            background: white; border-radius: 20px; padding: 40px 30px; 
+            text-align: center; position: relative; transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: none;
+        }
+        
+        /* 悬浮效果：整体浮起，增加彩色底影 */
+        .plan-card:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+
+        /* 推荐机型（中间那版）特殊处理 */
+        .plan-card.featured { 
+            background: linear-gradient(145deg, #ffffff, #f9fdfc);
+            transform: scale(1.05); z-index: 2;
+            box-shadow: 0 15px 35px rgba(41, 166, 114, 0.15);
+        }
+        .plan-card.featured:hover { transform: scale(1.05) translateY(-10px); }
+        .featured-tag { 
+            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+            background: #ff9800; color: white; padding: 4px 15px; border-radius: 20px; font-size: 12px; font-weight: bold;
+        }
+
+        .plan-name { font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px; }
+        .plan-price { font-size: 36px; font-weight: bold; color: #333; margin-bottom: 30px; }
+        .plan-price span { font-size: 14px; color: #999; font-weight: normal; }
+
+        .feature-list { list-style: none; padding: 0; margin: 0 0 30px 0; text-align: left; }
+        .feature-list li { padding: 12px 0; font-size: 14px; color: #666; display: flex; align-items: center; border-bottom: 1px solid #f9f9f9; }
+        .feature-list li i { color: #29a672; margin-right: 10px; width: 16px; }
+        .feature-list li.disabled { color: #ccc; }
+        .feature-list li.disabled i { color: #ddd; }
+
+        .btn-select { 
+            width: 100%; padding: 12px; border-radius: 10px; border: none; font-weight: bold; cursor: pointer; transition: 0.3s;
+            background: #f0f4f2; color: #29a672;
+        }
+        .featured .btn-select { background: var(--primary-green); color: white; box-shadow: 0 8px 15px rgba(41,166,114,0.3); }
+        .btn-select:hover { opacity: 0.9; transform: scale(1.02); }
+    </style>
+</head>
+<body>
+    <div class="upgrade-container">
+        <a href="qyd.html?tab=profile" class="back-link"><i class="fas fa-arrow-left"></i> 返回个人中心</a>
+        
+        <div class="upgrade-header">
+            <h1>选择您的商业背书等级</h1>
+            <p>提升企业信用背书，解锁更多政府与名企采购特权</p>
+        </div>
+
+        <div class="plan-grid">
+            <div class="plan-card">
+                <div class="plan-name">基础认证</div>
+                <div class="plan-price">￥0 <span>/年</span></div>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> 官方认证图标展示</li>
+                    <li><i class="fas fa-check"></i> 基础企业档案托管</li>
+                    <li class="disabled"><i class="fas fa-times"></i> 搜索结果优先展示</li>
+                    <li class="disabled"><i class="fas fa-times"></i> 电子投标保函特权</li>
+                    <li class="disabled"><i class="fas fa-times"></i> 深度ESG分析报告</li>
+                </ul>
+                <button class="btn-select">当前版本</button>
+            </div>
+
+            <div class="plan-card featured">
+                <div class="featured-tag">MOST POPULAR</div>
+                <div class="plan-name">专业背书 (AAA)</div>
+                <div class="plan-price">￥2,980 <span>/年</span></div>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> 官方认证图标展示</li>
+                    <li><i class="fas fa-check"></i> 搜索结果优先展示</li>
+                    <li><i class="fas fa-check"></i> 电子投标保函特权</li>
+                    <li><i class="fas fa-check"></i> 优先商机订阅推送</li>
+                    <li class="disabled"><i class="fas fa-times"></i> 深度ESG分析报告</li>
+                </ul>
+                <button class="btn-select" onclick="handlePay('专业版')">立即升级</button>
+            </div>
+
+            <div class="plan-card">
+                <div class="plan-name">旗舰ESG合作伙伴</div>
+                <div class="plan-price">￥9,800 <span>/年</span></div>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> 所有专业版特权</li>
+                    <li><i class="fas fa-check"></i> 深度ESG分析报告下载</li>
+                    <li><i class="fas fa-check"></i> 行业白皮书优先准入</li>
+                    <li><i class="fas fa-check"></i> 专属绿色金融贷款绿色通道</li>
+                    <li><i class="fas fa-check"></i> 品牌联名专题报道</li>
+                </ul>
+                <button class="btn-select" onclick="handlePay('旗舰版')">联系客户经理</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handlePay(planName) {
+            alert('您选择升级至：' + planName + '\n系统将从您的账户余额中扣除相应费用。');
+            // 此处可添加跳转到支付或扣费逻辑
+        }
+        // 在发布页面点击取消或发布成功后
+function goBack() {
+    window.history.back(); // 这样会直接回到刚才那个标签页状态，且不刷新页面
+}
+    </script>
+</body>
+</html>

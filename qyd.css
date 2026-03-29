@@ -1,0 +1,463 @@
+.analysis-container {
+    background-color: #f0f7f9;
+    padding: 20px;
+    /* min-height: 100vh; */
+    height: auto;
+}
+
+.analysis-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #e0e8ea;
+}
+
+.sub-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0;
+}
+
+.tab {
+    margin-right: 20px;
+    color: #88a0a5;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.tab.active {
+    color: #12b5b0;
+    border-bottom: 2px solid #12b5b0;
+}
+
+.chart-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    flex: 1;
+}
+
+.chart-wrapper {
+    height: 400px;
+    margin-top: 20px;
+}
+
+.main-content {
+    display: flex;
+    gap: 20px;
+}
+
+.side-panel {
+    width: 180px;
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    height: fit-content;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.side-item {
+    margin-bottom: 15px;
+    font-size: 13px;
+    color: #666;
+}
+/* --- 轮播图容器 --- */
+.hero-section {
+    height: 450px;
+    position: relative;
+    overflow: hidden;
+}
+
+.carousel-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slide.active { opacity: 1; z-index: 1; }
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7); /* 图片变暗，突出文字和标签 */
+}
+
+/* --- 商机标签 (保持你的绿色) --- */
+.opportunity-tag {
+    position: absolute;
+    top: 30px;
+    right: 10%;
+    background: var(--primary-green);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    z-index: 10;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.slide-content {
+    position: absolute;
+    color: white;
+    text-align: center;
+    z-index: 5;
+}
+
+/* --- 白色小条条指示器 (核心) --- */
+.carousel-indicators {
+    position: absolute;
+    bottom: 20px; /* 距离大图底部 20px */
+    left: 50%;
+    transform: translateX(-50%); /* 水平居中 */
+    display: flex;
+    gap: 12px; /* 小条条之间的间距 */
+    z-index: 20;
+}
+
+.indicator {
+    width: 30px; /* 小条条默认宽度 */
+    height: 4px;
+    background: rgba(255, 255, 255, 0.4); /* 默认半透明白色 */
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.4s ease; /* 宽度和颜色的过度动画 */
+}
+
+/* 悬停时的动态效果：变亮 */
+.indicator:hover {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+/* 激活时的动态效果：变长且全白 */
+.indicator.active {
+    width: 60px; /* 变长 */
+    background: #ffffff; /* 全白 */
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+/* --- 我的页面专属样式 --- */
+.profile-header-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+.company-avatar {
+    width: 80px;
+    height: 80px;
+    background: var(--light-green);
+    color: var(--primary-green);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+}
+
+.company-info h2 { margin: 0 0 10px 0; font-size: 22px; display: flex; align-items: center; gap: 10px; }
+.badge-verify { font-size: 12px; background: #e1f5fe; color: #03a9f4; padding: 2px 8px; border-radius: 4px; }
+.company-info p { margin: 0; color: #888; font-size: 14px; }
+
+.company-tags { margin-top: 12px; display: flex; gap: 8px; }
+.company-tags span { font-size: 11px; padding: 3px 10px; border-radius: 50px; background: #f0f0f0; color: #666; }
+
+.account-status { margin-left: auto; text-align: right; border-left: 1px solid #eee; padding-left: 30px; }
+.status-item { margin-bottom: 10px; }
+.status-item .label { display: block; font-size: 12px; color: #999; }
+.status-item .value { font-size: 20px; font-weight: bold; color: var(--primary-green); }
+
+.profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+/* 公告列表样式 */
+.notice-list { list-style: none; padding: 0; margin-top: 20px; }
+.notice-list li { display: flex; align-items: center; padding: 12px 0; border-bottom: 1px dashed #eee; font-size: 14px; }
+.notice-type { font-size: 11px; padding: 2px 6px; border-radius: 3px; margin-right: 12px; }
+.notice-type.policy { background: #fff3e0; color: #ff9800; }
+.notice-type.system { background: #ede7f6; color: #673ab7; }
+.notice-type.biz { background: #e8f5e9; color: #4caf50; }
+.notice-date { margin-left: auto; color: #bbb; font-size: 12px; }
+
+/* 商业背书模块 */
+.endorsement-content { text-align: center; margin-top: 20px; }
+.certificate-preview { background: #fafafa; padding: 20px; border-radius: 12px; border: 1px solid #eee; margin-bottom: 15px; }
+.certificate-preview i { font-size: 40px; color: #ffd700; margin-bottom: 10px; }
+.endorsement-features { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; text-align: left; }
+.feature-item { font-size: 13px; color: #666; }
+.feature-item.locked { color: #ccc; }
+.btn-upgrade { width: 100%; padding: 12px; background: var(--primary-green); color: white; border: none; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+.btn-upgrade:hover { background: #218c5f; }
+
+#home-content, 
+#business-content, 
+#workbench-content, 
+#analysis-content, 
+#profile-content {
+    width: 100%;
+    height: auto;      /* 确保高度是自动的 */
+    padding-top: 10px; /* 距离导航栏只需要一点点间距 */
+    margin-top: 0;     /* 消除可能存在的外边距 */
+}
+/* 子导航项样式 */
+.sub-nav-item {
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #666;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sub-nav-item:hover {
+    background: var(--light-green);
+    color: var(--primary-green);
+}
+
+.sub-nav-item.active {
+    background: var(--primary-green);
+    color: white;
+}
+
+/* 覆盖之前可能影响高度的设置 */
+#business-content .container {
+    height: auto !important;
+    min-height: auto !important;
+}
+/* 工作台特有样式 */
+.todo-item:hover {
+    background-color: #fcfcfc;
+}
+
+.tool-btn:hover {
+    background-color: #e8f5ee !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.tool-btn i {
+    transition: 0.3s;
+}
+
+.tool-btn:hover i {
+    transform: scale(1.1);
+}
+
+/* 确保工作台容器在显示时是自动高度 */
+#workbench-content {
+    height: auto !important;
+}
+/* 确保点击手势 */
+.sub-nav .tab {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* 隐藏内容的类 */
+.analysis-tab-content {
+    flex: 1; /* 让内容占满左侧空间 */
+}
+
+/* 原有的 main-content 是 flex 布局，确保它不崩 */
+.main-content {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+/* 优化指导板块特有样式 */
+.guide-item {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: default;
+}
+
+.guide-item:hover {
+    transform: translateX(5px);
+    background-color: #fff !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.btn-mini:hover {
+    background: #ff9800 !important;
+    color: white !important;
+}
+/* --- 企业自评卡片高级阴影版 --- */
+
+.eval-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    /* 默认状态：只有淡淡的底阴影，没有边框 */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    border: none !important; 
+}
+
+/* 悬浮时的通用效果：整体上浮，阴影加深 */
+.eval-card:hover {
+    transform: translateY(-5px);
+    background-color: #fff;
+    /* 外部大阴影让它飘起来 */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.08); 
+}
+
+/* --- 悬浮时左侧出现的彩色内阴影 (取代丑陋的粗边框) --- */
+
+/* 绿色成功态 */
+.eval-card.success:hover {
+    box-shadow: inset 6px 0 0 -1px #29a672, 0 15px 30px rgba(0,0,0,0.08);
+}
+
+/* 橙色警告态 */
+.eval-card.warning:hover {
+    box-shadow: inset 6px 0 0 -1px #f39c12, 0 15px 30px rgba(0,0,0,0.08);
+}
+
+/* 蓝色信息态 */
+.eval-card.info:hover {
+    box-shadow: inset 6px 0 0 -1px #2196f3, 0 15px 30px rgba(0,0,0,0.08);
+}
+/* --- 筛选专题专属样式 --- */
+
+/* 胶囊标签样式 */
+.capsule {
+    padding: 6px 14px;
+    font-size: 12px;
+    background: #f5f5f5;
+    color: #666;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.capsule:hover {
+    background: #eee;
+    transform: translateY(-2px);
+}
+
+.capsule.active {
+    background: var(--light-green);
+    color: var(--primary-green);
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(41, 166, 114, 0.15);
+}
+
+/* 结果项样式 - 延续微阴影风格 */
+.result-item {
+    padding: 15px;
+    margin-bottom: 12px;
+    background: white;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    /* 默认浅阴影，无边框 */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+
+.result-item:hover {
+    transform: translateX(5px);
+    /* 悬浮时左侧出现蓝色呼吸感内阴影 */
+    box-shadow: inset 6px 0 0 -2px #2196f3, 0 10px 20px rgba(0,0,0,0.06);
+}
+
+.topic-result-list {
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+/* --- 网络留存组合专属样式 --- */
+
+/* 热力图格子样式 */
+.grid-label {
+    font-size: 11px;
+    color: #999;
+    text-align: center;
+}
+
+.heat-box {
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: white;
+    border-radius: 4px;
+    transition: transform 0.2s;
+}
+
+.heat-box:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    z-index: 1;
+}
+
+/* 留存颜色阶梯：颜色越深表示留存越高 */
+.heat-box.level-4 { background-color: #1b5e20; }
+.heat-box.level-3 { background-color: #2e7d32; }
+.heat-box.level-2 { background-color: #66bb6a; }
+.heat-box.level-1 { background-color: #a5d6a7; color: #333; }
+
+/* 活跃分组条目 */
+.retention-item {
+    padding: 12px 15px;
+    background: #fcfcfc;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+.retention-item:hover {
+    transform: translateX(5px);
+    box-shadow: inset 6px 0 0 -2px #7b1fa2, 0 8px 15px rgba(0,0,0,0.05);
+}
+/* 发布窗口的通用样式：无边框，纯阴影 */
+.quick-publish-box {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    border: none !important;
+}
+
+/* 采购单卡片：左侧彩色条阴影 */
+.wb-item-procure {
+    width: 300px; background: white; padding: 15px; border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03); transition: 0.3s;
+}
+.wb-item-procure:hover {
+    transform: translateY(-5px);
+    box-shadow: inset 6px 0 0 -1px var(--primary-green), 0 12px 20px rgba(0,0,0,0.08);
+}
+
+/* 商品单卡片：底部彩色条阴影 */
+.wb-item-product {
+    width: 200px; background: white; padding: 15px; border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03); transition: 0.3s;
+}
+.wb-item-product:hover {
+    transform: translateY(-5px);
+    box-shadow: inset 0 -6px 0 -1px #2196f3, 0 12px 20px rgba(0,0,0,0.08);
+}

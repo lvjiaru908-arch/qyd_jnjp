@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>欢迎登录 - EcoGov</title>
+    <style>
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8faf8; 
+            margin: 0;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 380px;
+            padding: 50px 40px;
+            background: #ffffff;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            text-align: center;
+        }
+
+        .login-header h2 {
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: #001e00;
+        }
+
+        .login-header p {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 40px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .custom-input {
+            width: 100%;
+            padding: 14px 25px;
+            border-radius: 50px; 
+            border: 1px solid #e4ebe4;
+            background: #fcfdfc;
+            font-size: 14px;
+            outline: none;
+            box-sizing: border-box;
+            transition: all 0.3s;
+        }
+
+        .custom-input:focus {
+            border-color: #14a800;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(20, 168, 0, 0.05);
+        }
+
+        .btn-primary-custom {
+            width: 100%;
+            height: 50px;
+            background-color: #73ce69;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 6px 16px rgba(20, 168, 0, 0.2);
+            outline: none;
+            margin-top: 15px;
+        }
+
+        .btn-primary-custom:active {
+            background-color: #95df8c !important;
+            transform: scale(0.96) translateY(1px);
+        }
+
+        #btnText {
+            color: #ffffff !important;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .login-footer {
+            margin-top: 30px;
+            font-size: 13px;
+            color: #999;
+        }
+
+        .login-footer a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .login-footer a:hover {
+            color: #14a800;
+        }
+
+        .divider {
+            margin: 0 12px;
+            color: #eee;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-card">
+    <div class="login-header">
+        <h2>EcoGov</h2>
+        <p>智慧环保管理平台</p>
+    </div>
+
+    <form id="loginForm">
+        <div class="input-group">
+            <input type="text" id="username" class="custom-input" placeholder="账号" autocomplete="off">
+        </div>
+        <div class="input-group">
+            <input type="password" id="password" class="custom-input" placeholder="登录密码" autocomplete="new-password">
+        </div>
+
+        <button type="button" class="btn-primary-custom" id="loginBtn" onclick="handleLogin()">
+            <span id="btnText">立即登录</span>
+        </button>
+    </form>
+
+    <div class="login-footer">
+        <a href="register.html?role=university">高校注册</a>
+        <span class="divider">|</span>
+        <a href="register.html?role=enterprise">企业注册</a>
+    </div>
+</div>
+
+<script>
+   function handleLogin() {
+    const userField = document.getElementById('username');
+    const passField = document.getElementById('password');
+    const btnText = document.getElementById('btnText');
+    
+    const username = userField.value.trim();
+    const password = passField.value;
+
+    if (!username || !password) {
+        alert('请输入账号和密码');
+        return;
+    }
+
+    // 模拟核验效果
+    btnText.innerText = '身份核验中...';
+
+    // 离线账号逻辑验证
+    setTimeout(() => {
+        if (username === 'gaoxiao_admin' && password === '123') {
+            // 高校端账号跳转
+            window.location.href = 'gxd.html'; 
+        } else if (username === 'qiye_admin' && password === '123') {
+            // 企业端账号跳转
+            window.location.href = 'qyd.html';
+        } else {
+            alert('账号或密码错误');
+            btnText.innerText = '立即登录';
+        }
+    }, 800);
+}
+</script>
+
+</body>
+</html>
